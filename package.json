@@ -1,0 +1,22 @@
+{
+  "name": "proso-speech-planning",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Source-aligned spoken-text planning for text-to-speech: deterministic EN/pt-BR normalization with reversible word-timing projection, published from Proso revision be3f770fb8790e44421f9783d09f86c1b4ebcc5c.",
+  "license": "AGPL-3.0-or-later",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@jest/globals": "29.7.0",
+    "@types/node": "20.19.27",
+    "jest": "29.7.0",
+    "ts-jest": "29.4.6",
+    "typescript": "5.9.3"
+  }
+}
