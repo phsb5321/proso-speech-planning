@@ -51,18 +51,35 @@ The eight files below are published **byte-identical** to Proso revision
 
 ## Scaffolding disclosure
 
-`packages/extension/src/ports/audio-generator.port.ts` is **not** Proso's port file. The pinned
-`spoken-plan.ts` imports the type `WordTiming` from that module path, and Proso's real port is not part of the
-published closure and is not published here. This repository therefore ships a minimal standalone declaration of
-that one type, written from the usage inside the pinned `spoken-plan.ts`, so the unmodified sources type-check and
-their tests run from a clean clone. The file's own header says the same, and `MANIFEST.md` marks it as
-scaffolding.
+**No file is published at Proso's port path.** `packages/extension/src/ports/audio-generator.port.ts`
+does not exist in this repository, and Proso's own port file is outside the published closure and is not published
+here.
+
+The pinned, byte-identical `spoken-plan.ts` starts with
+`import type { WordTiming } from '../../ports/audio-generator.port';`. To make that unmodified import compile,
+this repository ships one authored declaration file under a directory whose name cannot be mistaken for Proso
+source:
+
+```text
+scaffolding/standalone-types/ports/audio-generator.port.d.ts
+```
+
+It declares only the type `WordTiming` with the three members the pinned source reads. It reproduces nothing else
+of Proso's port — no audio-generation port, no request or result types, no chunked-synthesis options. Its
+declaration is written in one line and its header in its own wording, so the only lines it shares with Proso's port
+file are the bare JSDoc delimiters `/**`, ` *` and ` */`; no declaration or prose line occurs verbatim there.
+
+It resolves because `tsconfig.json` sets
+`rootDirs: ["packages/extension/src", "scaffolding/standalone-types"]`. The import is type-only, so it is erased
+at compile time: no runtime module is needed, the declaration file emits nothing, and the pinned sources and their
+tests stay byte-identical. `npm run typecheck` proves the resolution; `npm test` proves the pinned tests run.
+`MANIFEST.md` marks the file as scaffolding.
 
 ## Files added by this repository
 
 None of these come from Proso's closure:
 
-- `packages/extension/src/ports/audio-generator.port.ts` — the scaffolding declaration described above
+- `scaffolding/standalone-types/ports/audio-generator.port.d.ts` — the scaffolding declaration described above
 - `package.json`, `package-lock.json`, `tsconfig.json`, `jest.config.cjs`, `.gitignore`
 - `README.md`, `MANIFEST.md`, `SHA256SUMS`, `docs/visao-geral.md`, `docs/exemplos-pt-BR.md`
 - `tests/examples/pt-br-examples.test.ts` — this repository's own test, pinning the documented pt-BR behaviour
@@ -76,7 +93,8 @@ npm ci
 npm test
 ```
 
-Requires Node >= 20 (verified on Node 22 with npm 10). `npm test` runs both suites:
+Requires Node >= 20 (verified on Node 22 with npm 10). `npm run typecheck` additionally proves that the
+scaffolding declaration resolves the pinned type-only import. `npm test` runs both suites:
 
 - the pinned Proso test, `packages/extension/tests/unit/core/speech/spoken-plan.test.ts` (13 tests: identity and
   expansion, protected URLs and versions, locale mapping, chunked and char timing projection, fail-open cases);
