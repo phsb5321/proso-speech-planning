@@ -4,7 +4,7 @@ Every published file with its SHA-256, generated on 08/12/2026 from the working 
 
 - Pinned Proso revision: `be3f770fb8790e44421f9783d09f86c1b4ebcc5c` — the eight pinned files are byte-identical to it.
 - Licence: AGPL-3.0-or-later. `LICENSE` is the Proso root licence at that revision (34,523 bytes).
-- Published files: 21 plus this manifest.
+- Published files: 20 plus this manifest (21 tracked files in total).
 - This file cannot contain its own hash; `SHA256SUMS` covers every other published file except itself and this
   manifest, and is checkable with `sha256sum -c SHA256SUMS`.
 
